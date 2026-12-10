@@ -1,0 +1,39 @@
+.env
+.venv/
+.runtime/
+__pycache__/
+.pytest_cache/
+
+# Execution evidence and logs
+evidence/
+*.log
+*.jsonl
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Environment secrets
+.env.*
+!.env.example
+
+# Python cache
+*.pyc
+*.pyo
+
+# IDE settings
+.vscode/
+.idea/
+
+# Archives
+*.zip
+
+# Frontend dependencies
+node_modules/
+
+# Build files
+build/
+dist/
