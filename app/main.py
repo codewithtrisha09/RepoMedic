@@ -13,13 +13,17 @@ load_dotenv()
 
 def create_app(data=None):
     root=Path(data or os.getenv('REPOMEDIC_DATA','.runtime')).resolve(); database=root/'repomedic.sqlite3'
-    app=FastAPI(title='RepoMedic Phase 2.1 preview',version='0.2.1')
+    app=FastAPI(title='RepoMedic Phase 4 preview',version='0.4.0')
     def require(db,rid):
         row=db.execute('SELECT * FROM repositories WHERE id=?',(str(rid),)).fetchone()
         if not row: raise HTTPException(404,'Repository not found')
         return dict(row)
     @app.get('/health')
     def health(): return {'status':'ok'}
+    @app.get('/repositories')
+    def list_repositories():
+        with connect(database) as db:
+            return [dict(r) for r in db.execute('SELECT * FROM repositories ORDER BY created_at DESC')]
     @app.post('/repositories',status_code=201)
     def create(body:RepositoryInput):
         rid=str(uuid4()); target=root/'snapshots'/rid

@@ -32,3 +32,10 @@ RepoPilot (https://github.com/harisenthil1/repopilot): uploaded licence restrict
 See [PHASE2.md](PHASE2.md) for the repair API, limitations and verification status.
 
 See PHASE2.1.md for current preview limitations and upgrade notes.
+
+## Phase 3 preview
+See [PHASE3.md](PHASE3.md) for supported fixtures, verification and limitations.
+
+## Phase 4 dashboard
+
+See [PHASE4.md](PHASE4.md) for setup, verification and limitations. Run the backend from the project root and the Vite frontend from `frontend/`.

@@ -4,36 +4,46 @@
 __pycache__/
 .pytest_cache/
 
-# Execution evidence and logs
 evidence/
-*.log
-*.jsonl
-
-# Database files
-*.sqlite
 *.sqlite3
 *.db
-*.sqlite3-wal
-*.sqlite3-shm
+*.log
+.env.*
+!.env.example
+*.zip
+.vscode/
 
-# Environment secrets
+node_modules/
+frontend/dist/
+*.jsonl
+*.pyc
+
+# Secrets
+.env
 .env.*
 !.env.example
 
-# Python cache
-*.pyc
-*.pyo
+# Runtime and evidence
+.runtime/
+evidence/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.jsonl
 
-# IDE settings
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+
+# IDE and archives
 .vscode/
 .idea/
-
-# Archives
 *.zip
-
-# Frontend dependencies
-node_modules/
-
-# Build files
-build/
-dist/

@@ -1,0 +1,7 @@
+# Phase 3 preview (0.3.0)
+
+Independent extension of Phase 2.1. Four exact synthetic fixtures (login, cart, calculator, inventory) may be executed after patch review and approval. Other indexed Python repositories can receive single-file proposals only (`proposal_only`); no execution or application is permitted. Tests are application-owned. Patch paths must be retrieved, relative Python paths, not test paths or linked paths. Fixture patches have restricted AST syntax and unchanged signatures. This is not a sandbox; do not expose the local API to untrusted clients. Secret filtering remains heuristic. No Docker runner is included.
+
+Run `python -m pytest -v` from project root. The graph integration test uses mocked proposals, including a failed test, revised patch, stale approval rejection and application restart. It skips if graph dependencies are absent. Application state restoration is not native graph interrupt restoration. Existing graph still covers proposal generation only. Provider recovery, retry exhaustion, multi-file edits, hard output/memory limits, secure sandboxing and full checkpoint resumption remain pending. No live Gemini calls in build tests.
+
+For new fixtures import `samples/cart`, `samples/calculator` or `samples/inventory`, index, and submit an issue mentioning the function name. Expected behavior: total multiplies price and quantity; divide returns None for zero divisor; available accepts equal stock and requested quantities. Review patch before approving. Do not use private code with free-tier Gemini.
