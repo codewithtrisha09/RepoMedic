@@ -12,7 +12,7 @@
 ![Tests](https://img.shields.io/badge/Tests-28%20Passed-brightgreen)
 ![Skipped](https://img.shields.io/badge/Tests-1%20Skipped-yellow)
 ![Benchmark](https://img.shields.io/badge/Synthetic%20Benchmark-95%25-blue)
-![Version](https://img.shields.io/badge/Version-0.7.0-blueviolet)
+![Version](https://img.shields.io/badge/Version-0.7.1-blueviolet)
 ![Status](https://img.shields.io/badge/Status-Active%20Development-green)
 
 ## Overview
@@ -44,7 +44,7 @@ RepoMedic is an independent educational and engineering portfolio project explor
 | Observed improvement over baseline | 10 percentage points |
 | Multi-file benchmark repairs using feedback | 4/4 |
 | Live AI self-correction | Observed in benchmark harness |
-| Current release | v0.7.0 |
+| Current release | v0.7.1 |
 
 The benchmark results represent one controlled synthetic experiment using a standalone evaluation harness, not general production repair accuracy.
 
@@ -1254,6 +1254,7 @@ Completed implementation milestones may retain outstanding verification and secu
 | v0.5.0 | Multi-file repair, patch export, security and persistence |
 | v0.6.0 | Synthetic benchmarking and comparative evaluation |
 | v0.7.0 | Redesigned developer workbench and interactive code review |
+| v0.7.1 | Documentation correction and release consistency |
 
 ## Development Documentation
 
@@ -1298,7 +1299,7 @@ GitHub: [codewithtrisha09](https://github.com/codewithtrisha09)
 
 ---
 
-**Current release:** v0.7.0
+**Current release:** v0.7.1
 
 **Project status:** Active development
 
