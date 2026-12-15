@@ -1333,10 +1333,9 @@ over unrestricted autonomous code modification.
 - [x] Security and threat-model documentation prepared
 - [x] Professional application screenshots captured
 - [x] Portfolio project description prepared
-- [ ] Final documentation and screenshot file verification
-- [ ] Repository privacy and credential review
-- [ ] Licence and attribution review
-- [ ] Public portfolio release
+- [x] Final documentation and screenshot file verification
+- [x] Repository privacy and credential review
+- [x] Licence and attribution review
 
 ### Optional Future Deliverables
 
@@ -1427,10 +1426,16 @@ licence terms.
 
 ## Licence
 
-The final licence and attribution review is pending.
+RepoMedic is released under the [MIT License](LICENSE).
 
-Repository visibility alone does not grant permission
-to reuse, redistribute or modify the source code.
+Copyright (c) 2026 Trisha Shetty.
+
+RepoPilot and mini-SWE-agent served as architectural
+references. Their source code was not directly copied
+into this implementation.
+
+Third-party dependencies remain subject to their
+respective licences.
 
 ## Author
 
