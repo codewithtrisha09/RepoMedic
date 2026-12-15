@@ -13,3 +13,6 @@ class InvestigationPlan(BaseModel):
     investigation_steps: list[str]
     missing_information: list[str]
     possible_test_cases: list[str]
+
+class TaskInput(PlanInput):
+    mode: Literal["live", "demo"] = "live"
