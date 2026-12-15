@@ -2,6 +2,8 @@ import json
 import os
 import time
 import logging
+from contextvars import ContextVar
+retry_observer=ContextVar("retry_observer",default=None)
 from .schemas import InvestigationPlan
 from .repository import CONTENT_SECRET
 class ProviderError(Exception):
@@ -24,6 +26,9 @@ def structured(issue,context,schema,instruction):
         except Exception as exc:
             code=getattr(exc,'code',None)
             logging.getLogger(__name__).warning('Gemini failure: type=%s status=%s attempt=%s',type(exc).__name__,code if isinstance(code,int) else 'unknown',attempt+1)
+            observer=retry_observer.get()
+            if observer is not None:
+                observer({'attempt':attempt+1,'status':code if isinstance(code,int) else None,'error_type':type(exc).__name__})
             if code==429: raise ProviderError(429,'Gemini quota or rate limit reached; resume later') from None
             if code in (500,502,503,504) or isinstance(exc,TimeoutError) or type(exc).__name__ in ('ReadTimeout','ConnectTimeout','ConnectError'):
                 if attempt<2:

@@ -1,0 +1,3 @@
+# Phase 5C preview
+
+Adds re-index filtering, ancestor link checks, additional credential patterns, execution-boundary revalidation, fixture AST complexity and literal restrictions, and bounded subprocess output (64 KiB per stream; retained tail 8000 characters). Direct child timeout remains 20 seconds. No secure sandbox, process-tree isolation, hard memory limit or network isolation. Concurrent filesystem mutation is outside the trust model. Secret filtering remains heuristic. Five security tests added; Windows symlink test may skip without privileges. Full regression run and frontend verification pending.

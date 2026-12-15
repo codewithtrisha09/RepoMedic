@@ -1,0 +1,3 @@
+# Phase 5B preview
+
+Multi-file proposals use a bounded list of exact replacements (1–5 distinct paths). All changes are validated before a disposable workspace is created. Combined diffs and a deterministic bundle hash bind the approved proposal. Existing single-file proposals remain readable. The orders fixture contains two modules and application-owned tests; other repositories remain proposal-only. Select orders and offline scripted demo in the dashboard. This is not a sandbox or live AI benchmark. Live structured-output compatibility and Windows integration require verification. Full local regression run timed out; new unit tests: 3 passed, 1 skipped (LangGraph absent). Frontend build not verified here.

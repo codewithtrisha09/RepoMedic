@@ -1,0 +1,5 @@
+# Phase 5D preview
+
+Reapplies Phase 5C corrections (default literal, controlled syntax errors, newline handling). Adds UTC event timestamps, generation duration, provider failure attempt records and fail-closed recovery of interrupted running tasks. Existing task history remains readable. Single-process local use only; do not start multiple backend instances against the same database. Interrupted executions are not replayed automatically. Native LangGraph interrupt restoration is not implemented; generation resumes by invoking the graph again. Provider event persistence across graph execution needs integration verification with LangGraph installed. No new dependencies. Offline demonstrations remain scripted. No secure sandbox.
+
+Local verification: security/reliability tests 7 passed; event/recovery tests 2 passed. Full suite timed out in build environment; LangGraph unavailable. Frontend build not verified here. Expected 29 collected tests on the user's machine, with possible Windows symlink skip.

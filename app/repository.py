@@ -11,13 +11,16 @@ from urllib.parse import urlsplit
 ALLOWED = {'.py', '.md', '.txt', '.toml', '.cfg', '.ini'}
 SKIP = {'.git', '.venv', 'venv', '__pycache__', 'node_modules', 'build', 'dist'}
 SECRET = re.compile(r'(?i)(secret|credential|password|private[_-]?key|token|\.env)')
-CONTENT_SECRET = re.compile(r'(?i)(-----BEGIN [A-Z ]*PRIVATE KEY-----|AIza[\w-]{30,}|gh[pousr]_[\w]{20,}|(?:api[_-]?key|password|secret|token)\s*[:=]\s*[\"\'][^\"\'\n]{4,})')
+CONTENT_SECRET = re.compile(r'(?i)(-----BEGIN [A-Z ]*PRIVATE KEY-----|AIza[\w-]{30,}|gh[pousr]_[\w]{20,}|github_pat_[\w_]{20,}|AQ[\w-]{35,}|AKIA[A-Z0-9]{16}|(?:api[_-]?key|password|secret|token)\s*[:=]\s*[\"\'][^\"\'\n]{4,})')
 
 def linked(p: Path) -> bool:
     return p.is_symlink() or bool(getattr(p.lstat(), 'st_file_attributes', 0) & 1024)
 
+def safe_chain(p: Path) -> bool:
+    return not any(linked(x) for x in (p, *p.parents) if x.exists() or x.is_symlink())
+
 def snapshot(source: Path, target: Path):
-    if not source.is_dir() or linked(source):
+    if not source.is_dir() or not safe_chain(source.absolute()):
         raise ValueError('Source must be a real directory')
     if target.resolve().is_relative_to(source.resolve()):
         raise ValueError('Workspace cannot be inside source')
@@ -71,8 +74,11 @@ class Symbols(ast.NodeVisitor):
 def scan(root: Path):
     rows=[]
     for p in sorted(root.rglob('*')):
-        if not p.is_file() or linked(p): continue
-        text=p.read_text(encoding='utf-8'); path=p.relative_to(root).as_posix(); lines=text.splitlines()
+        if not p.is_file() or not safe_chain(p) or any(part.startswith('.') or SECRET.search(part) or part.lower() in SKIP for part in p.relative_to(root).parts) or p.suffix.lower() not in ALLOWED or p.stat().st_size > 256_000: continue
+        try: text=p.read_text(encoding='utf-8')
+        except (UnicodeError, OSError): continue
+        if CONTENT_SECRET.search(text): continue
+        path=p.relative_to(root).as_posix(); lines=text.splitlines()
         rows.append((path,'','file',1,len(lines),text))
         if p.suffix=='.py':
             try: tree=ast.parse(text)

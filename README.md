@@ -1,6 +1,6 @@
 # RepoMedic
 
-### Autonomous AI Repository Debugging & Repair Agent
+### AI-Powered Repository Debugging & Test-Driven Repair Agent
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688)
@@ -9,21 +9,24 @@
 ![Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-4285F4)
 ![LangGraph](https://img.shields.io/badge/Agent-LangGraph-orange)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57)
-![Tests](https://img.shields.io/badge/Tests-16%20Passed-brightgreen)
-![Version](https://img.shields.io/badge/Version-0.4.1-yellow)
+![Tests](https://img.shields.io/badge/Tests-28%20Passed-brightgreen)
+![Skipped](https://img.shields.io/badge/Tests-1%20Skipped-yellow)
+![Version](https://img.shields.io/badge/Version-0.5.0-blueviolet)
 ![Status](https://img.shields.io/badge/Status-Active%20Development-green)
 
 ## Overview
 
-RepoMedic is an AI-powered software engineering agent designed to investigate, diagnose and repair bugs in Python repositories through structured reasoning, source-code retrieval, patch generation and automated test verification.
+RepoMedic is a full-stack AI-powered software engineering agent designed to investigate, diagnose and repair bugs in Python repositories through repository intelligence, structured language model reasoning, multi-file patch generation and automated test verification.
 
-Unlike conventional coding chatbots, RepoMedic combines large language model reasoning with deterministic repository analysis, human-in-the-loop approval, persistent task management and test-driven repair workflows.
+Unlike conventional coding chatbots, RepoMedic combines large language model capabilities with deterministic source-code analysis, human-in-the-loop approval, persistent task management and bounded test-driven repair workflows.
 
-The system preserves the original repository and requires explicit human approval before applying proposed patches to disposable workspaces.
+The application preserves original repository files and requires explicit human approval before applying proposed changes to disposable execution workspaces.
 
-RepoMedic supports both live Gemini-powered debugging and an offline scripted demonstration mode, enabling reliable demonstrations without depending on external API availability.
+RepoMedic supports both live Google Gemini-powered debugging and an offline scripted demonstration mode, allowing the complete repair workflow to be demonstrated without depending on external model availability.
 
-The project is being developed as an independent educational and engineering portfolio project using lightweight, zero-cost technologies.
+The current release has successfully demonstrated live single-file and multi-file AI-generated repairs through an interactive React dashboard, with real automated test execution and persistent execution history.
+
+RepoMedic is an independent educational and engineering portfolio project focused on agentic AI, automated software engineering, reliability and developer-controlled automation.
 
 ## Key Features
 
@@ -35,49 +38,69 @@ The project is being developed as an independent educational and engineering por
 - Function, class and symbol extraction.
 - Keyword-based and symbol-aware source-code retrieval.
 - Repository indexing and file inspection.
+- Sensitive-file and credential filtering.
+- Additional path traversal and linked-directory protection.
 
 ### AI-Powered Debugging
 
-- Gemini-powered issue investigation.
-- Source-grounded root-cause analysis.
-- Structured patch proposals.
-- Unified diff generation and preview.
+- Google Gemini-powered issue investigation.
+- Source-grounded root-cause explanations.
+- Structured patch generation.
+- Single-file and multi-file repair proposals.
+- Support for up to five files per patch bundle.
+- Combined unified diff generation.
 - Deterministic patch validation.
 - Test failure feedback for subsequent repair proposals.
-
-### Agent Reliability
-
-- LangGraph-based proposal orchestration.
-- Bounded repair attempts.
-- SQLite-based task persistence.
-- LangGraph checkpoint storage.
-- Temporary provider failure handling.
-- Bounded provider retries.
-- Paused-task resumption.
-- Recorded execution history.
-- Application restart recovery.
+- Function signature preservation checks for supported fixtures.
 
 ### Human-in-the-Loop Repair
 
 - Explicit patch approval and rejection.
 - Exact-patch review confirmation.
-- Fresh approval for revised patches.
-- Disposable repair workspaces.
-- Automated pytest verification for trusted fixtures.
+- Whole-bundle approval for multi-file changes.
+- Fresh approval for revised proposals.
+- Patch identity and integrity verification.
+- Disposable execution workspaces.
+- Real pytest execution for trusted synthetic fixtures.
 - Original repository preservation.
-- No automatic merge or push.
+- No automatic merge, commit or push.
+
+### Agent Reliability
+
+- LangGraph-based proposal orchestration.
+- Bounded provider retries.
+- Bounded repair attempts.
+- SQLite-based task persistence.
+- LangGraph checkpoint storage.
+- Temporary provider failure handling.
+- Paused-task resumption.
+- Interrupted execution recovery.
+- Persistent timestamped execution history.
+- Provider failure event recording.
+- Proposal generation and test execution duration tracking.
+
+### Patch Export
+
+- Downloadable unified `.patch` files.
+- Combined multi-file patch exports.
+- Historical patch proposal retrieval.
+- Manual developer-controlled patch application.
+- Git-compatible diff representation.
 
 ### Interactive Dashboard
 
 - React and TypeScript frontend.
 - Repository submission and indexing.
-- Quick-select sample repositories.
+- Five quick-select synthetic repositories.
 - Bug-report submission.
 - Live and offline provider selection.
-- Root-cause explanation.
+- Root-cause explanations.
 - Colour-coded code diffs.
-- Test output and execution results.
-- Task history and status indicators.
+- Multi-file patch previews.
+- Human approval and rejection controls.
+- Downloadable patches.
+- Test results and execution history.
+- Persistent task history.
 - Paused-task resumption.
 
 ### Offline Demonstration
@@ -86,54 +109,64 @@ The project is being developed as an independent educational and engineering por
 - Clearly labelled scripted patch proposals.
 - Real automated test execution.
 - Intentional first-attempt failure for the shopping cart fixture.
-- Revised patch generation and fresh human approval.
-- Demonstration of the complete test-driven repair workflow.
+- Revised patch generation.
+- Fresh human approval before subsequent execution.
+- Demonstration of the complete test-driven repair loop.
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
     A[React TypeScript Dashboard] --> B[FastAPI Backend]
+
     B --> C[Repository Ingestion]
-    C --> D[Filtered Repository Snapshot]
-    D --> E[AST and Symbol Index]
-    E --> F[Relevant Code Retrieval]
-    F --> G[LangGraph Proposal Orchestration]
+    C --> D[Path and Secret Filtering]
+    D --> E[Filtered Repository Snapshot]
+    E --> F[AST and Symbol Index]
+    F --> G[Relevant Code Retrieval]
 
-    G --> H{Provider Mode}
-    H -->|Live| I[Google Gemini API]
-    H -->|Offline Demo| J[Scripted Provider]
+    G --> H[LangGraph Proposal Orchestration]
+    H --> I{Provider Mode}
 
-    I --> K[Structured Patch Proposal]
-    J --> K
+    I -->|Live| J[Google Gemini API]
+    I -->|Offline Demo| K[Scripted Provider]
 
-    I -->|Temporary Provider Failure| P[Paused Task]
-    P -->|Manual Resume| G
+    J --> L[Structured Patch Bundle]
+    K --> L
 
-    K --> L[Deterministic Patch Validation]
-    L --> M{Trusted Execution Fixture}
+    J -->|Temporary Failure| P[Paused Task]
+    P -->|Manual Resume| H
 
-    M -->|No| N[Proposal Only]
-    M -->|Yes| O{Human Approval}
+    L --> M[Validate All File Changes]
+    M --> N[Combined Diff and Patch Identity]
+    N --> O{Trusted Execution Fixture}
 
-    O -->|Rejected| Q[Stop Task]
-    O -->|Approved| R[Disposable Workspace]
+    N --> X[Downloadable Patch]
 
-    R --> S[Pytest Verification]
-    S --> T{Tests Passed}
+    O -->|No| Q[Proposal Only]
+    O -->|Yes| R{Human Approval}
 
-    T -->|Yes| U[Verified Repair Report]
-    T -->|No| V{Retry Budget Remaining}
+    R -->|Rejected| S[Stop Task]
+    R -->|Approved| T[Integrity Revalidation]
 
-    V -->|Yes| W[Failure Feedback]
-    W --> G
-    V -->|No| X[Failure Report]
+    T --> U[Disposable Workspace]
+    U --> V[Restricted Test Subprocess]
+    V --> W{Tests Passed}
 
-    B --> Y[(SQLite Task Storage)]
-    G --> Z[(Graph Checkpoints)]
+    W -->|Yes| Y[Verified Repair Report]
+    W -->|No| Z{Retry Budget Remaining}
+
+    Z -->|Yes| AA[Failure Feedback]
+    AA --> H
+    Z -->|No| AB[Failure Report]
+
+    B --> AC[(SQLite Task Storage)]
+    H --> AD[(Graph Checkpoints)]
+    V --> AE[Timestamped Execution Events]
+    AE --> AC
 ```
 
-The diagram represents the application-level workflow. LangGraph orchestrates proposal generation, while approval, execution and task lifecycle management are handled by the backend.
+The diagram represents the application-level architecture. LangGraph orchestrates proposal generation, while approval, patch application, execution and task lifecycle management are handled by the backend.
 
 ## Technology Stack
 
@@ -149,7 +182,9 @@ The diagram represents the application-level workflow. LangGraph orchestrates pr
 | Data validation | Pydantic |
 | Database | SQLite |
 | Checkpoint storage | LangGraph SQLite Checkpointer |
+| Patch representation | Unified diff |
 | Automated testing | pytest |
+| Execution | Controlled Python subprocesses |
 | Version control | Git and GitHub |
 | API documentation | FastAPI Swagger UI |
 
@@ -160,15 +195,18 @@ The diagram represents the application-level workflow. LangGraph orchestrates pr
 3. Extract functions, classes and relevant symbols.
 4. Retrieve source code related to the reported issue.
 5. Select the configured live or offline provider.
-6. Generate a structured patch proposal.
-7. Validate the proposed changes deterministically.
-8. Present the root cause and unified diff for human review.
-9. Wait for explicit approval before trusted fixture execution.
-10. Apply the approved patch to a disposable workspace.
-11. Execute automated tests and capture results.
-12. Generate a revised proposal if tests fail and the retry budget permits.
-13. Require fresh approval for the revised patch.
-14. Record the final result and execution history.
+6. Generate a structured single-file or multi-file patch proposal.
+7. Validate every proposed file change.
+8. Generate a combined unified diff and patch identity.
+9. Present the root cause and proposed changes for developer review.
+10. Wait for explicit human approval before trusted fixture execution.
+11. Revalidate the approved patch at the execution boundary.
+12. Apply the complete patch to a disposable workspace.
+13. Execute automated tests and capture results.
+14. Generate a revised proposal if tests fail and the retry budget permits.
+15. Require fresh approval for the revised patch.
+16. Persist the final result and timestamped execution history.
+17. Allow the developer to export the proposed patch.
 
 The original repository is not automatically modified.
 
@@ -181,26 +219,90 @@ RepoMedic provides two distinct operating modes.
 | Patch generation | Gemini-generated | Predefined scripted responses |
 | Gemini API key | Required | Not required |
 | Internet for model inference | Required | Not required |
-| API quota consumption | Yes | None |
+| Gemini API quota consumption | Yes | None |
+| Single-file proposals | Supported | Supported |
+| Multi-file proposals | Supported | Supported |
 | Human approval | Required for execution | Required for execution |
 | Test execution | Real pytest execution | Real pytest execution |
 | Supported execution targets | Trusted fixtures | Supported synthetic fixtures |
-| AI benchmark eligibility | Eligible under a controlled evaluation | Excluded |
+| Patch export | Supported | Supported |
+| Persistent task history | Supported | Supported |
+| AI benchmark eligibility | Eligible under controlled evaluation | Excluded |
 
-Offline mode demonstrates the application workflow rather than independent AI reasoning. It does not silently replace the live provider when Gemini becomes unavailable.
+Offline mode demonstrates the application workflow rather than independent AI reasoning.
+
+RepoMedic does not silently replace the live provider with scripted responses when Gemini becomes unavailable.
+
+## Multi-File Repair
+
+RepoMedic supports structured patch bundles containing changes to up to five source files.
+
+Each proposed change is validated before execution. Duplicate file paths and invalid changes are rejected.
+
+The complete bundle is represented as a combined unified diff and associated with a patch identity for human review.
+
+### Example: Order-Processing Repair
+
+The order-processing fixture contains two incorrect calculations across separate modules.
+
+**pricing.py**
+
+```diff
+ def subtotal(price, quantity):
+-    return price + quantity
++    return price * quantity
+```
+
+**orders.py**
+
+```diff
+ def final_total(amount, fee):
+-    return amount - fee
++    return amount + fee
+```
+
+Both changes are included in a single patch proposal and approved together.
+
+The multi-file workflow has been verified using both scripted offline proposals and actual live Gemini-generated proposals.
+
+The original source files remain unchanged after successful execution.
+
+## Patch Export
+
+Developers can download proposed changes directly from the dashboard as unified `.patch` files.
+
+Exported patches can contain either single-file or multi-file changes.
+
+After reviewing a downloaded patch, developers can check whether it applies to a compatible Git working tree:
+
+```powershell
+git apply --check proposed.patch
+```
+
+To apply a reviewed patch manually:
+
+```powershell
+git apply proposed.patch
+```
+
+Replace `proposed.patch` with the actual downloaded filename.
+
+Always review the complete patch and ensure it targets the intended repository revision before applying it.
+
+RepoMedic does not automatically apply exported patches to the original repository or push changes to GitHub.
 
 ## Offline Self-Correction Demonstration
 
-The shopping cart sample demonstrates the complete failure-to-revision workflow without making external model requests.
+The shopping cart fixture demonstrates the complete failure-to-revision workflow without external model requests.
 
 ### Original Bug
-
-The shopping cart incorrectly adds the unit price and quantity.
 
 ```python
 def total(price, quantity):
     return price + quantity
 ```
+
+The shopping cart incorrectly adds the unit price and quantity.
 
 ### Attempt 1 — Incorrect Scripted Proposal
 
@@ -247,6 +349,71 @@ The revised patch requires fresh human approval before execution.
 
 The proposals are intentionally scripted. The approval mechanism, repair workflow and test execution are real.
 
+## Live AI Repair Demonstrations
+
+The v0.5.0 development milestone successfully verified live Gemini-powered repairs through the complete dashboard workflow.
+
+The configured model during these demonstrations was `gemini-3.1-flash-lite`.
+
+### Live Single-File Repair
+
+The shopping cart fixture was imported and indexed through the dashboard.
+
+Gemini correctly identified the arithmetic error and generated the following patch:
+
+```diff
+ def total(price, quantity):
+-    return price + quantity
++    return price * quantity
+```
+
+The patch was reviewed, approved and tested successfully.
+
+| Metric | Observed result |
+|---|---|
+| Provider | Live Gemini |
+| Files changed | 1 |
+| Generation duration | 4.69 seconds |
+| Test execution duration | 1.27 seconds |
+| Repair tests | 2/2 passed |
+| Approved attempts | 1 |
+| Test exit code | 0 |
+| Final task status | Complete |
+| Original source preservation | Verified |
+
+### Live Multi-File Repair
+
+Gemini investigated the order-processing fixture and generated a combined patch correcting both the subtotal and final-total calculations.
+
+| Metric | Observed result |
+|---|---|
+| Provider | Live Gemini |
+| Files changed | 2 |
+| Generation duration | 3.08 seconds |
+| Test execution duration | 1.05 seconds |
+| Repair tests | 2/2 passed |
+| Approved attempts | 1 |
+| Test exit code | 0 |
+| Final task status | Complete |
+| Original source preservation | Verified |
+
+### Live Verification Summary
+
+| Metric | Shopping Cart | Orders |
+|---|---:|---:|
+| Files repaired | 1 | 2 |
+| Generation duration | 4.69s | 3.08s |
+| Test execution duration | 1.27s | 1.05s |
+| Tests passed | 2/2 | 2/2 |
+| Approved attempts | 1 | 1 |
+| Final status | Complete | Complete |
+
+Both demonstrations used actual Gemini-generated patches and real test execution.
+
+These are controlled development verification results, not comprehensive measurements of AI repair accuracy or generalisation.
+
+Both repairs succeeded on their first approved attempt. Independent live AI-driven self-correction has therefore not yet been observed.
+
 ## Project Structure
 
 ```text
@@ -274,16 +441,23 @@ RepoMedic/
 │   ├── login/
 │   ├── cart/
 │   ├── calculator/
-│   └── inventory/
+│   ├── inventory/
+│   └── orders/
+│       ├── pricing.py
+│       └── orders.py
 │
 ├── tests/
 │   ├── test_agent_integration.py
 │   ├── test_dashboard.py
 │   ├── test_demo.py
+│   ├── test_events.py
 │   ├── test_foundation.py
+│   ├── test_multifile.py
 │   ├── test_phase3.py
+│   ├── test_phase5.py
 │   ├── test_reliability.py
-│   └── test_repair.py
+│   ├── test_repair.py
+│   └── test_security.py
 │
 ├── .env.example
 ├── .gitignore
@@ -298,6 +472,8 @@ RepoMedic/
 └── README.md
 ```
 
+The project also includes development notes for the Phase 5 implementation milestones.
+
 ### Backend Module Responsibilities
 
 | Module | Responsibility |
@@ -305,8 +481,8 @@ RepoMedic/
 | main.py | FastAPI routes and application lifecycle |
 | database.py | SQLite persistence and repository retrieval |
 | repository.py | Repository ingestion, filtering and AST indexing |
-| llm.py | Gemini provider integration and error handling |
-| repair.py | Patch proposals, validation and repair execution workflow |
+| llm.py | Gemini integration, provider retries and error handling |
+| repair.py | Proposal orchestration, patch validation and repair execution |
 | schemas.py | Structured request and response validation |
 
 Runtime databases, local configuration, generated evidence and repository snapshots are excluded from version control.
@@ -364,15 +540,19 @@ REPOMEDIC_DATA=.runtime
 
 For offline demonstration mode, Gemini credentials can remain empty.
 
-Check current model availability, pricing and rate limits before selecting a live model.
+The live repair demonstrations for v0.5.0 used `gemini-3.1-flash-lite`. Model availability, pricing and rate limits may change.
+
+Check the current provider documentation before selecting a model:
 
 - [Google AI Studio](https://aistudio.google.com/)
 - [Gemini API Pricing](https://ai.google.dev/gemini-api/docs/pricing)
 - [Gemini API Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits)
 
-Use a free-tier API project without paid billing enabled.
+Use a free-tier project without paid billing enabled if zero-cost operation is required.
 
-Never commit your actual API key. RepoMedic does not automatically switch to paid APIs.
+Never commit your actual API key.
+
+RepoMedic does not automatically switch to paid APIs.
 
 ### 4. Run Backend Tests
 
@@ -389,7 +569,13 @@ Run the automated test suite:
 python -m pytest -v
 ```
 
-The v0.4.1 release was verified locally with all 16 tests passing.
+The latest verified regression result was:
+
+```text
+28 passed, 1 skipped in 33.39s
+```
+
+The skipped test concerns linked-directory protection and requires symlink creation privileges unavailable in the tested Windows environment.
 
 ### 5. Start the Backend
 
@@ -446,7 +632,7 @@ The offline shopping cart demonstration is the recommended way to explore the co
 
    `Shopping cart total should multiply price by quantity, not add them.`
 
-6. Select **Offline scripted demo** as the provider mode.
+6. Select **Offline scripted demo**.
 7. Click **Investigate bug**.
 8. Review the deliberately incorrect initial patch.
 9. Confirm the exact-patch review checkbox.
@@ -454,12 +640,13 @@ The offline shopping cart demonstration is the recommended way to explore the co
 11. Inspect the failed test results and revised proposal.
 12. Review and approve the corrected patch.
 13. Inspect the successful final test results and recorded history.
+14. Download the proposed patch if required.
 
 The task should complete after two approved repair attempts.
 
 ## Quick Start — Live Gemini Mode
 
-1. Configure an available free-tier Gemini model and API key.
+1. Configure an available Gemini model and API key.
 2. Start both application servers.
 3. Import and index a supported synthetic repository.
 4. Enter a bug description.
@@ -468,24 +655,43 @@ The task should complete after two approved repair attempts.
 7. Start the investigation.
 8. Review the generated root-cause explanation and patch.
 9. Approve the patch if it is appropriate for trusted fixture execution.
-10. Inspect the test results.
+10. Inspect the test results and recorded execution history.
+11. Download the proposed patch if required.
 
-If Gemini becomes temporarily unavailable, RepoMedic can pause the task. Use the resume action after provider availability is restored.
+If Gemini becomes temporarily unavailable, RepoMedic can pause the task.
 
-Do not repeatedly resume tasks during persistent provider outages.
+Use the resume action after provider availability is restored. Do not repeatedly resume tasks during persistent provider outages.
+
+## Quick Start — Multi-File Repair
+
+1. Select the **orders** quick sample.
+2. Import and index the repository.
+3. Enter the following bug report:
+
+   `The order-processing system produces incorrect totals. The subtotal should multiply the unit price by the quantity, and the final total should include the additional fee. Fix both calculations while preserving the existing function signatures.`
+
+4. Select Live Gemini or Offline scripted demo.
+5. Start the investigation.
+6. Review the combined patch for `pricing.py` and `orders.py`.
+7. Approve the complete patch bundle.
+8. Inspect the automated test results.
+9. Download the combined unified diff.
+
+Both original source files should remain unchanged.
 
 ## Sample Bug Repositories
 
-| Sample | Bug category | Expected correction |
+| Sample | Bug Category | Expected Correction |
 |---|---|---|
 | Login | Missing dictionary key | Safely handle missing passwords |
 | Shopping cart | Incorrect arithmetic | Multiply price by quantity |
 | Calculator | Division by zero | Handle zero denominators |
-| Inventory | Incorrect boundary condition | Correct stock availability comparison |
+| Inventory | Incorrect boundary condition | Accept equal available and requested stock |
+| Orders | Multi-file arithmetic errors | Correct subtotal and fee calculations |
 
 These intentionally buggy repositories provide controlled environments for testing the repair workflow.
 
-Other Python repositories can be inspected and receive single-file patch proposals, but unrestricted local code execution is not supported.
+Other Python repositories can be inspected and receive patch proposals, but unrestricted local code execution is not supported.
 
 ## REST API Overview
 
@@ -494,7 +700,6 @@ Other Python repositories can be inspected and receive single-file patch proposa
 | GET | /health | Backend health check |
 | POST | /repositories | Import a repository |
 | GET | /repositories | List imported repositories |
-| GET | /repositories/{id} | Retrieve repository details |
 | POST | /repositories/{id}/index | Index repository source |
 | GET | /repositories/{id}/files | List indexed files |
 | GET | /repositories/{id}/search | Search repository source |
@@ -504,6 +709,7 @@ Other Python repositories can be inspected and receive single-file patch proposa
 | GET | /tasks/{id} | Retrieve task details |
 | POST | /tasks/{id}/approval | Approve or reject a proposed patch |
 | POST | /tasks/{id}/resume | Resume a paused task |
+| GET | /tasks/{id}/patches/{patch_id}/diff | Download a proposed patch |
 
 Refer to the generated Swagger documentation for exact request and response schemas.
 
@@ -512,16 +718,22 @@ Refer to the generated Swagger documentation for exact request and response sche
 ```mermaid
 stateDiagram-v2
     [*] --> Generating
+
     Generating --> Paused: Temporary provider failure
-    Paused --> Generating: Resume task
+    Paused --> Generating: Manual resume
+
     Generating --> ProposalOnly: Execution restricted
-    Generating --> AwaitingApproval: Valid proposal
+    Generating --> AwaitingApproval: Valid patch bundle
     Generating --> Failed: Unrecoverable error
+
     AwaitingApproval --> Testing: Human approval
     AwaitingApproval --> Rejected: Human rejection
+
     Testing --> Complete: Tests pass
     Testing --> Generating: Tests fail and retry remains
     Testing --> Failed: Retry budget exhausted
+    Testing --> Failed: Interrupted execution recovery
+
     Complete --> [*]
     Failed --> [*]
     Rejected --> [*]
@@ -530,67 +742,119 @@ stateDiagram-v2
 
 This is a conceptual lifecycle diagram. Some intermediate processing stages are application operations rather than separately persisted API status values.
 
+## Execution History and Observability
+
+RepoMedic records structured execution events associated with each repair task.
+
+Recorded information includes:
+
+- Task generation events.
+- Patch proposal events.
+- Affected source files.
+- Proposal generation duration.
+- Human approval and rejection.
+- Test execution results.
+- Test exit codes and durations.
+- Provider failure information.
+- Event timestamps.
+- Final task status.
+
+### Example Live Execution History
+
+The following events were recorded during the successful live shopping cart repair on 15 December 2026.
+
+| Event | Recorded Time |
+|---|---|
+| Task generation started | 12:54:22 PM |
+| Patch proposed | 12:54:31 PM |
+| Generation duration recorded | 4.69 seconds |
+| Human approval accepted | 12:54:59 PM |
+| Tests completed | 12:55:00 PM |
+
+The recorded generation duration measures the relevant generation operation rather than necessarily representing the complete wall-clock time between task creation and proposal availability.
+
+### Persistence and Restart Recovery
+
+Task records, patch proposals, test results and execution events are stored persistently.
+
+A completed inventory repair was successfully reopened after restarting the backend, with its patch, completed status, test results and all five timestamped execution events preserved.
+
+Interrupted test executions are marked failed rather than automatically replayed.
+
+Completed task restoration has been verified. Exact-node native LangGraph interrupt restoration remains incomplete.
+
 ## Verification Results
 
-The following results were observed during local development on Windows 11 using Python 3.11.
+The following results were observed during local development on Windows using Python 3.11.
 
 ### Application Regression Tests
 
-| Release | Tests passed |
-|---|---:|
-| Phase 1 — Foundation | 2/2 |
-| Phase 2 — Repair agent | 4/4 |
-| Phase 2.1 — Reliability | 6/6 |
-| Phase 3 — Expanded repository support | 12/12 |
-| Phase 4 — Dashboard | 13/13 |
-| Phase 4.1 — Offline demonstration | 16/16 |
+| Release | Passed | Skipped |
+|---|---:|---:|
+| Phase 1 — Foundation | 2 | 0 |
+| Phase 2 — Repair agent | 4 | 0 |
+| Phase 2.1 — Reliability | 6 | 0 |
+| Phase 3 — Expanded repository support | 12 | 0 |
+| Phase 4 — Dashboard | 13 | 0 |
+| Phase 4.1 — Offline demonstration | 16 | 0 |
+| Phase 5A — Patch export and reliability | 18 | 0 |
+| Phase 5B — Multi-file repair | 22 | 0 |
+| Phase 5C — Security hardening | 26 | 1 |
+| Phase 5D — Execution history and persistence | 28 | 1 |
 
-Latest regression test result:
+Latest verified regression result:
 
 ```text
-16 passed in 21.16s
+28 passed, 1 skipped in 33.39s
 ```
+
+The skipped test is `test_scan_rejects_link_parent`.
+
+Skip reason: `Symlink privilege unavailable`.
+
+The skipped test is not counted as a passing security verification.
 
 ### Frontend Verification
 
-| Verification | Observed result |
+| Verification | Observed Result |
 |---|---|
 | TypeScript compilation | Passed |
 | Vite production build | Passed |
-| Phase 4.1 frontend build duration | 1.11 seconds |
+| Latest frontend build duration | 1.78 seconds |
 | Dashboard rendering | Verified |
 | Dashboard-to-backend connectivity | Verified |
 | Repository import and indexing through UI | Verified |
 | Offline repair through dashboard | Verified |
+| Live single-file repair through dashboard | Verified |
+| Live multi-file repair through dashboard | Verified |
 | Revised patch approval through UI | Verified |
+| Patch download through dashboard | Verified |
+| Completed task restoration after restart | Verified |
 
-### Live AI Repair Verification
+### Offline Demonstration Results
 
-The login sample was successfully repaired using live Gemini responses during Phase 2.1.
+| Fixture | Approved Attempts | Final Tests | Execution Duration |
+|---|---:|---:|---:|
+| Shopping cart | 2 | 2/2 passed | 0.70s |
+| Calculator | 1 | 2/2 passed | 0.92s |
+| Orders | 1 | 2/2 passed | 1.53s |
+| Inventory | 1 | 2/2 passed | 1.41s |
 
-| Metric | Observed result |
-|---|---|
-| Root-cause identification | Successful |
-| Gemini-generated patch | Successful |
-| Approved repair attempts | 1 |
-| Repair tests | 4/4 passed |
-| Test execution duration | 2.421 seconds |
-| Original source preservation | Verified |
+The shopping cart demonstration intentionally failed its first two tests before receiving a corrected scripted proposal.
 
-### Offline Self-Correction Verification
+The listed durations represent final test execution measurements from individual development runs.
 
-| Metric | Observed result |
-|---|---|
-| Initial repair tests | 2 failed |
-| Initial test exit code | 1 |
-| Initial execution duration | 0.86 seconds |
-| Revised repair tests | 2 passed |
-| Final test exit code | 0 |
-| Final execution duration | 0.70 seconds |
-| Total approved repair attempts | 2 |
-| Fresh approval for revised patch | Verified |
-| Original source preservation | Verified |
-| Gemini API calls during offline demo | 0 |
+### Live AI Verification
+
+| Fixture | Release | Files Repaired | Attempts | Tests Passed |
+|---|---|---:|---:|---:|
+| Login | v0.2.1 | 1 | 1 | 4/4 |
+| Shopping cart | v0.5.0 | 1 | 1 | 2/2 |
+| Orders | v0.5.0 | 2 | 1 | 2/2 |
+
+All three listed live repair demonstrations completed successfully.
+
+These selected development demonstrations do not constitute a statistically meaningful repair success rate.
 
 ### Reliability Verification
 
@@ -600,56 +864,94 @@ The login sample was successfully repaired using live Gemini responses during Ph
 - Function signature protection test passed.
 - Unsupported offline fixture rejection passed.
 - Offline demonstration API integration test passed.
-- Live provider retry and graceful pause behaviour verified.
-
-These are development verification results, not comprehensive measurements of AI repair accuracy.
-
-Successful live repair through the dashboard remains pending due to previously observed Gemini 503 and 504 provider errors.
+- Multi-file bundle validation passed.
+- Invalid second-file rejection passed.
+- Duplicate patch path rejection passed.
+- Multi-file API integration passed.
+- Patch export API test passed.
+- Mocked quota recovery and retry budget test passed.
+- Timestamp event test passed.
+- Interrupted execution recovery test passed.
+- Live provider retry and graceful pause behaviour previously observed.
 
 ## Reliability and Error Handling
 
 RepoMedic implements bounded provider retries and persistent task status management.
 
-Temporary provider failures can pause a task rather than trigger indefinite retries. Existing paused tasks can be resumed through the API or dashboard.
+Temporary provider failures can pause a task rather than trigger indefinite retries.
+
+Existing paused tasks can be resumed through the API or dashboard.
 
 Failed repair tests provide feedback for subsequent patch proposals. Repair attempts are bounded, and each revised patch requires explicit human approval.
 
 The application distinguishes between model-provider failures and software repair failures.
 
-Provider failure summaries are recorded in task history. Detailed per-request retry event persistence remains future work.
+Previously observed Gemini 503 and 504 errors demonstrated the retry and graceful pause behaviour. Subsequent live requests successfully generated single-file and multi-file repairs.
+
+Detailed provider failure event recording has been implemented. Persistence of individual retry events under an actual live provider outage still requires verification.
+
+The application currently targets single-process local execution.
 
 ## Security and Privacy
 
-RepoMedic is designed around explicit developer control.
+RepoMedic is designed around explicit developer control and restricted execution.
 
-### Implemented Controls
+### Implemented Security Controls
 
-- Original repository preservation.
-- Deterministic patch path and source-snippet validation.
-- Function signature protection.
+- Filtered repository snapshots.
+- Sensitive-file filtering.
+- Heuristic credential detection.
+- Additional path traversal checks.
+- Linked-directory and junction checks.
+- Deterministic patch path validation.
+- Source-snippet validation.
+- Function signature protection for supported fixtures.
+- Duplicate file rejection in patch bundles.
+- Whole-bundle validation.
+- Patch identity and integrity verification.
+- Execution-boundary code revalidation.
 - Trusted fixture identity validation.
-- Human approval before patch execution.
-- Fresh approval for revised patches.
-- Disposable repair workspaces.
+- Explicit human approval before execution.
+- Fresh approval for revised proposals.
+- Restricted executable AST complexity.
+- Oversized numeric literal rejection.
 - Application-controlled fixture tests.
-- Restricted local execution.
+- Disposable execution workspaces.
+- Subprocess execution timeout.
+- Bounded subprocess output capture.
+- Restricted subprocess environment.
 - Backend-only API credential storage.
 - Runtime database and evidence exclusion from Git.
+- Original source preservation.
 - No automatic repository merge or push.
 
-### Important Security Boundaries
+### Execution Security Boundary
 
 Disposable workspaces and ordinary subprocess execution are not secure sandboxes.
 
-Automated execution is restricted to controlled synthetic fixtures. Other repositories receive patch proposals without unrestricted local execution.
+Automated execution is restricted to controlled synthetic fixtures.
+
+Other repositories receive patch proposals without unrestricted local execution.
+
+The current implementation does not provide comprehensive operating-system isolation, network isolation, hard memory quotas or guaranteed process-tree containment.
+
+Do not execute untrusted repository code using the current preview.
+
+### Privacy Boundary
 
 Secret filtering is heuristic and cannot guarantee the absence of sensitive information.
 
-Review repository source code and bug descriptions before consenting to live model requests. Free-tier Gemini may process submitted code and prompts under Google's applicable data-use policy.
+Review repository source code and bug descriptions before consenting to live model requests.
+
+Free-tier Gemini may process submitted code and prompts under Google's applicable data-use policy.
 
 Do not submit private repositories, credentials, passwords, API keys or sensitive source code.
 
-The backend is intended for local development and is not authenticated for public or multi-user deployment.
+### Deployment Boundary
+
+The backend is intended for local development.
+
+It is not authenticated for public or multi-user deployment.
 
 Do not expose the application to untrusted networks.
 
@@ -657,61 +959,76 @@ Do not expose the application to untrusted networks.
 
 RepoMedic is designed to run on resource-constrained development hardware.
 
-The application has been developed and tested on a Windows 11 laptop with approximately 8 GB RAM and an Intel Core i3 processor.
+The application has been developed and tested on a Windows laptop with approximately 8 GB RAM and an Intel Core i3-1005G1 processor.
 
 The architecture prioritises:
 
-- Cloud-based model inference rather than local LLM execution.
-- Lightweight Python dependencies.
+- Cloud-based model inference instead of local LLM execution.
 - SQLite instead of a separate database server.
 - Deterministic AST and keyword retrieval instead of a vector database.
-- Minimal frontend dependencies.
+- Lightweight frontend dependencies.
 - Small synthetic repositories.
+- Bounded model and repair attempts.
+- Controlled subprocess execution.
 - Local execution history and checkpoint storage.
 
-No paid hosting, cloud GPU, paid vector database or OpenAI API is required.
+No paid hosting, cloud GPU, paid vector database or OpenAI API is required for the current architecture.
+
+External model usage remains subject to the configured provider's pricing and quota policies.
 
 ## Evaluation Strategy
 
 A comprehensive benchmark is planned to evaluate RepoMedic across diverse Python software bugs.
 
-The intended evaluation will compare:
+### Planned Evaluation Configurations
 
 | Configuration | Description |
 |---|---|
 | Baseline A | Gemini without repository retrieval |
 | Baseline B | Gemini with relevant source-code retrieval |
-| Baseline C | Gemini with repository tools and test verification |
-| RepoMedic | Full repair workflow with bounded self-correction |
+| Baseline C | Gemini with repository context and test verification |
+| RepoMedic | Full repair workflow with bounded test-driven revision |
 
-Planned evaluation metrics include:
+The benchmark will use comparable bug reports, model configurations and evaluation criteria.
+
+### Planned Evaluation Metrics
 
 - Root-cause accuracy.
 - Patch validity.
 - Verified resolution rate.
-- Regression rate.
 - First-attempt success rate.
+- Regression rate.
 - Average repair attempts.
-- Execution latency.
-- Trace completeness.
+- Self-correction effectiveness.
+- Multi-file repair success rate.
+- Generation latency.
+- Test execution latency.
+- Provider failure rate.
+- Execution trace completeness.
+- Token consumption where available.
 
 Offline scripted demonstrations and mocked provider tests will be excluded from live AI benchmark scores.
+
+Development fixtures used during implementation will be distinguished from held-out evaluation cases.
 
 No comprehensive benchmark results are claimed in the current release.
 
 ## Current Limitations
 
 - Python is the primary supported repository language.
-- Patch generation currently supports single-file changes.
+- Patch proposals are bounded to a maximum of five files.
 - Automated execution is restricted to controlled synthetic fixtures.
-- Docker-based secure isolation is not implemented.
+- Secure Docker-based or operating-system-level sandboxing is not implemented.
+- Hard memory limits and comprehensive process-tree isolation remain outstanding.
+- Secret detection is heuristic.
+- One linked-directory security test was skipped due to Windows permissions.
 - Native LangGraph interrupt restoration remains incomplete.
 - LangGraph currently orchestrates proposal generation rather than the entire task lifecycle.
-- Detailed provider retry event persistence remains incomplete.
+- Generation recovery can invoke the graph again rather than guarantee exact-node continuation.
+- Live provider retry event persistence requires further verification.
+- Independent live AI-driven self-correction has not yet been observed.
 - The execution timeline displays recorded events rather than streamed agent reasoning.
-- Successful live Gemini-driven self-correction requires further verification.
-- Successful live repair through the dashboard remains pending.
-- Comprehensive benchmark evaluation has not been completed.
+- Comprehensive benchmark evaluation remains pending.
 - The frontend is functional but final visual and accessibility refinements remain planned.
 - Python dependency ranges are not a fully reproducible lockfile.
 - The application is a local development preview, not a production-ready multi-user service.
@@ -720,55 +1037,63 @@ No comprehensive benchmark results are claimed in the current release.
 
 ### Completed Implementation Milestones
 
-- [x] Phase 0 — Reference architecture study (closed by project decision)
+- [x] Phase 0 — Reference architecture study
 - [x] Phase 1 — Repository intelligence and backend foundation
 - [x] Phase 2 — AI-powered repair and human approval
 - [x] Phase 2.1 — Provider reliability and checkpoint storage
 - [x] Phase 3 — Expanded fixtures and reliability integration tests
 - [x] Phase 4 — React and TypeScript dashboard
 - [x] Phase 4.1 — Offline demonstration and test-driven repair workflow
+- [x] Phase 5A — Patch export and retry reliability
+- [x] Phase 5B — Multi-file repair
+- [x] Phase 5C — Security hardening within tested scope
+- [x] Phase 5D — Execution history and task persistence
+- [x] Phase 5E — Core live single-file and multi-file repair verification
 
-### Upcoming Milestones
+Completed milestones may retain outstanding verification or security limitations, as documented above.
 
-#### Phase 5 — End-to-End Verification and Reliability
-
-- [ ] Successful live repair through the dashboard
-- [ ] Live AI-driven self-correction verification
-- [ ] Multi-file patch support
-- [ ] Retry exhaustion and quota recovery testing
-- [ ] Improved execution event logging
-- [ ] Stronger execution security and isolation
-- [ ] Native LangGraph checkpoint restoration
-- [ ] Patch export functionality
-
-#### Phase 6 — Benchmarking and Evaluation
+### Phase 6 — Benchmarking and Evaluation
 
 - [ ] Diverse Python bug benchmark dataset
+- [ ] Held-out evaluation cases
 - [ ] Baseline Gemini comparison
 - [ ] Repository retrieval evaluation
 - [ ] Test-driven repair evaluation
-- [ ] Measured performance results
-- [ ] Failure analysis and evaluation report
+- [ ] Live AI-driven self-correction evaluation
+- [ ] Multi-file repair evaluation
+- [ ] Measured latency and repair performance
+- [ ] Failure analysis
+- [ ] Reproducible benchmark report
 
-#### Phase 7 — Frontend Refinement
+### Phase 7 — Frontend Refinement
 
 - [ ] Premium developer-tool interface
-- [ ] Improved code diff viewer
+- [ ] Improved multi-file diff viewer
 - [ ] Enhanced execution timeline
-- [ ] Responsive layout improvements
+- [ ] Improved repository management interface
+- [ ] Responsive laptop and desktop layouts
+- [ ] Loading and error-state improvements
 - [ ] Accessibility and usability refinements
 
-#### Phase 8 — Portfolio Completion
+### Phase 8 — Portfolio Completion
 
 - [ ] Final architecture documentation
-- [ ] Security documentation
+- [ ] Security and threat-model documentation
 - [ ] Dashboard screenshots
 - [ ] Demonstration video
+- [ ] Benchmark visualisations
 - [ ] Final project report
 - [ ] Licence and attribution review
-- [ ] Public portfolio release
+- [ ] Final portfolio release
 
-Completed implementation milestones may still have outstanding verification or security work, as documented in the limitations section.
+### Longer-Term Engineering Improvements
+
+- [ ] Secure execution sandbox
+- [ ] Native LangGraph interrupt restoration
+- [ ] Stronger multi-process concurrency controls
+- [ ] More comprehensive secret detection
+- [ ] Broader repository and language support
+- [ ] Additional patch validation strategies
 
 ## Development Documentation
 
@@ -779,25 +1104,29 @@ Completed implementation milestones may still have outstanding verification or s
 - [Phase 4 — Full-Stack Dashboard](PHASE4.md)
 - [Phase 4.1 — Offline Demonstration](PHASE4.1.md)
 
+Additional Phase 5 development notes document the implementation and verification of patch export, multi-file repair, security hardening and persistent execution history.
+
 ## References and Acknowledgements
 
 RepoMedic draws architectural inspiration from:
 
-- [RepoPilot](https://github.com/harisenthil1/repopilot) — repository intelligence, structured patch generation and agentic repair architecture.
+- [RepoPilot](https://github.com/harisenthil1/repopilot) — repository intelligence and agentic repair architecture.
 - [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) — lightweight software engineering agent workflows and iterative execution.
 
-RepoMedic is intended as an independent educational implementation. Third-party code reuse is subject to the applicable upstream licence terms.
+RepoMedic is intended as an independent educational implementation.
 
-A complete attribution and licence review is required before public release.
+Third-party code reuse is subject to applicable upstream licence terms. A complete attribution and licence review is required before the final public portfolio release.
 
 ---
 
-**Current release:** v0.4.1 Preview
+**Current release:** v0.5.0 Preview
 
 **Project status:** Active development
 
-**Latest verification:** 16/16 automated tests passed
+**Latest regression verification:** 28 passed, 1 skipped, 0 failed
 
-**Current milestone:** Offline demonstration and test-driven repair workflow verified
+**Current milestone:** Live single-file and multi-file AI repair workflows verified
+
+**Next milestone:** Benchmarking and evaluation
 
 Built to explore agentic AI, automated software engineering, repository intelligence, test-driven repair and reliable human-in-the-loop AI systems.
