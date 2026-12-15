@@ -1,0 +1,542 @@
+[
+  {
+    "case": "discount",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.281
+  },
+  {
+    "case": "discount",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.297
+  },
+  {
+    "case": "discount",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 2.625
+  },
+  {
+    "case": "area",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 6.25
+  },
+  {
+    "case": "area",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.531
+  },
+  {
+    "case": "area",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.766
+  },
+  {
+    "case": "average",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.469
+  },
+  {
+    "case": "average",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.125
+  },
+  {
+    "case": "average",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.797
+  },
+  {
+    "case": "balance",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.406
+  },
+  {
+    "case": "balance",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.187
+  },
+  {
+    "case": "balance",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.594
+  },
+  {
+    "case": "adult",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.547
+  },
+  {
+    "case": "adult",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 3.703
+  },
+  {
+    "case": "adult",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.906
+  },
+  {
+    "case": "capacity",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.031
+  },
+  {
+    "case": "capacity",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.969
+  },
+  {
+    "case": "capacity",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.812
+  },
+  {
+    "case": "interval",
+    "mode": "A",
+    "requests": 1,
+    "first_success": false,
+    "success": false,
+    "status": "fail",
+    "seconds": 1.672
+  },
+  {
+    "case": "interval",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.14
+  },
+  {
+    "case": "interval",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.907
+  },
+  {
+    "case": "threshold",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.141
+  },
+  {
+    "case": "threshold",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 4.218
+  },
+  {
+    "case": "threshold",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.141
+  },
+  {
+    "case": "ratio",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.141
+  },
+  {
+    "case": "ratio",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.546
+  },
+  {
+    "case": "ratio",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.922
+  },
+  {
+    "case": "fallback",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 2.984
+  },
+  {
+    "case": "fallback",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.328
+  },
+  {
+    "case": "fallback",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 5.438
+  },
+  {
+    "case": "optional",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 3.187
+  },
+  {
+    "case": "optional",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.125
+  },
+  {
+    "case": "optional",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 12.922
+  },
+  {
+    "case": "lookup",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.25
+  },
+  {
+    "case": "lookup",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.469
+  },
+  {
+    "case": "lookup",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 3.734
+  },
+  {
+    "case": "choose",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 3.64
+  },
+  {
+    "case": "choose",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 2.766
+  },
+  {
+    "case": "choose",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 2.938
+  },
+  {
+    "case": "maximum",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.25
+  },
+  {
+    "case": "maximum",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 4.594
+  },
+  {
+    "case": "maximum",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.828
+  },
+  {
+    "case": "clamp",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.031
+  },
+  {
+    "case": "clamp",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.344
+  },
+  {
+    "case": "clamp",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.813
+  },
+  {
+    "case": "member",
+    "mode": "A",
+    "requests": 1,
+    "first_success": false,
+    "success": false,
+    "status": "invalid",
+    "seconds": 1.25
+  },
+  {
+    "case": "member",
+    "mode": "B",
+    "requests": 1,
+    "first_success": false,
+    "success": false,
+    "status": "invalid",
+    "seconds": 4.016
+  },
+  {
+    "case": "member",
+    "mode": "C",
+    "requests": 3,
+    "first_success": false,
+    "success": false,
+    "status": "invalid",
+    "seconds": 3.734
+  },
+  {
+    "case": "invoice",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.031
+  },
+  {
+    "case": "invoice",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.14
+  },
+  {
+    "case": "invoice",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 2.141
+  },
+  {
+    "case": "shipping",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 4.516
+  },
+  {
+    "case": "shipping",
+    "mode": "B",
+    "requests": 1,
+    "first_success": false,
+    "success": false,
+    "status": "fail",
+    "seconds": 3.328
+  },
+  {
+    "case": "shipping",
+    "mode": "C",
+    "requests": 2,
+    "first_success": false,
+    "success": true,
+    "status": "pass",
+    "seconds": 5.313
+  },
+  {
+    "case": "eligibility",
+    "mode": "A",
+    "requests": 1,
+    "first_success": false,
+    "success": false,
+    "status": "fail",
+    "seconds": 3.297
+  },
+  {
+    "case": "eligibility",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 1.125
+  },
+  {
+    "case": "eligibility",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 2.062
+  },
+  {
+    "case": "settlement",
+    "mode": "A",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 3.375
+  },
+  {
+    "case": "settlement",
+    "mode": "B",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 5.329
+  },
+  {
+    "case": "settlement",
+    "mode": "C",
+    "requests": 1,
+    "first_success": true,
+    "success": true,
+    "status": "pass",
+    "seconds": 0.843
+  }
+]

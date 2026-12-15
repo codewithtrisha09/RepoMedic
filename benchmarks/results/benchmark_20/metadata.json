@@ -1,0 +1,27 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "dataset": "56047de6c10a8ddcf920fc6a5cc520435e52a0f92c2d9b9753bcae1e7255c30e",
+  "cases": [
+    "discount",
+    "area",
+    "average",
+    "balance",
+    "adult",
+    "capacity",
+    "interval",
+    "threshold",
+    "ratio",
+    "fallback",
+    "optional",
+    "lookup",
+    "choose",
+    "maximum",
+    "clamp",
+    "member",
+    "invoice",
+    "shipping",
+    "eligibility",
+    "settlement"
+  ],
+  "protocol": 1
+}

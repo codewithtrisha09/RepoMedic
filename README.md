@@ -978,7 +978,33 @@ External model usage remains subject to the configured provider's pricing and qu
 
 ## Evaluation Strategy
 
-A comprehensive benchmark is planned to evaluate RepoMedic across diverse Python software bugs.
+## Benchmark Results
+
+RepoMedic's iterative test-feedback strategy was evaluated using Gemini 3.1 Flash-Lite across 20 synthetic Python bug cases, including four multi-file cases.
+
+### Comparative Evaluation
+
+| Configuration | First-Attempt Success | Final Success |
+|---|---:|---:|
+| Gemini — issue and signatures | 85% | 85% |
+| Gemini with source context | 90% | 90% |
+| Iterative test-feedback strategy | 90% | 95% |
+
+### Key Findings
+
+- 20 synthetic benchmark cases.
+- 60 live comparative evaluations.
+- 63 recorded generation attempts.
+- 10 percentage-point improvement over the context-free baseline.
+- All four multi-file cases resolved by the iterative strategy.
+- Successful live AI-driven self-correction on the shipping fixture.
+- No provider errors recorded during the full trial.
+
+The results represent one controlled synthetic experiment using a standalone benchmark harness, not the complete production RepoMedic pipeline. The iterative configuration had a larger repair-attempt budget.
+
+One unresolved case exposed a restricted-interpreter syntax limitation. General repair accuracy, hidden-test generalisation and statistical superiority have not been established.
+
+For detailed methodology, latency measurements, raw results, failure analysis and reproducibility instructions, see the [Benchmark Documentation](benchmarks/README.md).
 
 ### Planned Evaluation Configurations
 

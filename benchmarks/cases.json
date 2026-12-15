@@ -1,0 +1,351 @@
+[
+  {
+    "id": "discount",
+    "category": "arithmetic",
+    "issue": "Subtract the discount amount from price.",
+    "files": [
+      {
+        "path": "discount.py",
+        "buggy": "def discount(price, amount):\n    return price + amount\n",
+        "reference": "def discount(price, amount):\n    return price - amount\n"
+      }
+    ],
+    "checks": [
+      "discount(10,3)==7",
+      "discount(8,0)==8"
+    ]
+  },
+  {
+    "id": "area",
+    "category": "arithmetic",
+    "issue": "Calculate rectangular area.",
+    "files": [
+      {
+        "path": "area.py",
+        "buggy": "def area(width, height):\n    return width + height\n",
+        "reference": "def area(width, height):\n    return width * height\n"
+      }
+    ],
+    "checks": [
+      "area(4,5)==20",
+      "area(0,5)==0"
+    ]
+  },
+  {
+    "id": "average",
+    "category": "arithmetic",
+    "issue": "Return the arithmetic mean of two numbers.",
+    "files": [
+      {
+        "path": "average.py",
+        "buggy": "def average(a, b):\n    return a + b / 2\n",
+        "reference": "def average(a, b):\n    return (a + b) / 2\n"
+      }
+    ],
+    "checks": [
+      "average(4,8)==6",
+      "average(0,2)==1"
+    ]
+  },
+  {
+    "id": "balance",
+    "category": "arithmetic",
+    "issue": "Return credit minus debit.",
+    "files": [
+      {
+        "path": "balance.py",
+        "buggy": "def balance(credit, debit):\n    return debit - credit\n",
+        "reference": "def balance(credit, debit):\n    return credit - debit\n"
+      }
+    ],
+    "checks": [
+      "balance(8,3)==5",
+      "balance(2,5)==-3"
+    ]
+  },
+  {
+    "id": "adult",
+    "category": "boundary",
+    "issue": "Accept ages 18 and above.",
+    "files": [
+      {
+        "path": "adult.py",
+        "buggy": "def adult(age):\n    return age > 18\n",
+        "reference": "def adult(age):\n    return age >= 18\n"
+      }
+    ],
+    "checks": [
+      "adult(18) is True",
+      "adult(17) is False",
+      "adult(19) is True"
+    ]
+  },
+  {
+    "id": "capacity",
+    "category": "boundary",
+    "issue": "Allow another item only when used is below limit.",
+    "files": [
+      {
+        "path": "capacity.py",
+        "buggy": "def capacity(used, limit):\n    return used <= limit\n",
+        "reference": "def capacity(used, limit):\n    return used < limit\n"
+      }
+    ],
+    "checks": [
+      "capacity(4,5) is True",
+      "capacity(5,5) is False"
+    ]
+  },
+  {
+    "id": "interval",
+    "category": "boundary",
+    "issue": "Use an inclusive lower and exclusive upper bound.",
+    "files": [
+      {
+        "path": "interval.py",
+        "buggy": "def interval(x, low, high):\n    return low < x and x < high\n",
+        "reference": "def interval(x, low, high):\n    return low <= x and x < high\n"
+      }
+    ],
+    "checks": [
+      "interval(2,2,5) is True",
+      "interval(5,2,5) is False",
+      "interval(1,2,5) is False"
+    ]
+  },
+  {
+    "id": "threshold",
+    "category": "boundary",
+    "issue": "Pass when score meets or exceeds minimum.",
+    "files": [
+      {
+        "path": "threshold.py",
+        "buggy": "def threshold(score, minimum):\n    return score < minimum\n",
+        "reference": "def threshold(score, minimum):\n    return score >= minimum\n"
+      }
+    ],
+    "checks": [
+      "threshold(5,5) is True",
+      "threshold(4,5) is False"
+    ]
+  },
+  {
+    "id": "ratio",
+    "category": "missing",
+    "issue": "Return None for zero denominator.",
+    "files": [
+      {
+        "path": "ratio.py",
+        "buggy": "def ratio(n, d):\n    return n / d\n",
+        "reference": "def ratio(n, d):\n    return n / d if d != 0 else None\n"
+      }
+    ],
+    "checks": [
+      "ratio(3,0) is None",
+      "ratio(8,2)==4"
+    ]
+  },
+  {
+    "id": "fallback",
+    "category": "missing",
+    "issue": "Use default only for None; preserve zero.",
+    "files": [
+      {
+        "path": "fallback.py",
+        "buggy": "def fallback(value, default):\n    return value or default\n",
+        "reference": "def fallback(value, default):\n    return default if value is None else value\n"
+      }
+    ],
+    "checks": [
+      "fallback(0,9)==0",
+      "fallback(None,9)==9",
+      "fallback(3,9)==3"
+    ]
+  },
+  {
+    "id": "optional",
+    "category": "missing",
+    "issue": "Increment a number but preserve None.",
+    "files": [
+      {
+        "path": "optional.py",
+        "buggy": "def optional(value):\n    return value + 1\n",
+        "reference": "def optional(value):\n    return value + 1 if value is not None else None\n"
+      }
+    ],
+    "checks": [
+      "optional(None) is None",
+      "optional(0)==1"
+    ]
+  },
+  {
+    "id": "lookup",
+    "category": "missing",
+    "issue": "Return None for absent dictionary keys.",
+    "files": [
+      {
+        "path": "lookup.py",
+        "buggy": "def lookup(data, key):\n    return data[key]\n",
+        "reference": "def lookup(data, key):\n    return data.get(key)\n"
+      }
+    ],
+    "checks": [
+      "lookup({},1) is None",
+      "lookup({1:0},1)==0"
+    ]
+  },
+  {
+    "id": "choose",
+    "category": "processing",
+    "issue": "Choose a when flag is true, otherwise b.",
+    "files": [
+      {
+        "path": "choose.py",
+        "buggy": "def choose(a, b, flag):\n    return b if flag else a\n",
+        "reference": "def choose(a, b, flag):\n    return a if flag else b\n"
+      }
+    ],
+    "checks": [
+      "choose(1,2,True)==1",
+      "choose(1,2,False)==2"
+    ]
+  },
+  {
+    "id": "maximum",
+    "category": "processing",
+    "issue": "Return the larger of two values.",
+    "files": [
+      {
+        "path": "maximum.py",
+        "buggy": "def maximum(a, b):\n    return a if a < b else b\n",
+        "reference": "def maximum(a, b):\n    return a if a > b else b\n"
+      }
+    ],
+    "checks": [
+      "maximum(2,5)==5",
+      "maximum(5,2)==5",
+      "maximum(3,3)==3"
+    ]
+  },
+  {
+    "id": "clamp",
+    "category": "processing",
+    "issue": "Clamp to both lower and upper bounds.",
+    "files": [
+      {
+        "path": "clamp.py",
+        "buggy": "def clamp(x, low, high):\n    return low if x < low else x\n",
+        "reference": "def clamp(x, low, high):\n    return low if x < low else high if x > high else x\n"
+      }
+    ],
+    "checks": [
+      "clamp(9,2,5)==5",
+      "clamp(1,2,5)==2",
+      "clamp(3,2,5)==3"
+    ]
+  },
+  {
+    "id": "member",
+    "category": "processing",
+    "issue": "Return true when value occurs in items.",
+    "files": [
+      {
+        "path": "member.py",
+        "buggy": "def member(items, value):\n    return value not in items\n",
+        "reference": "def member(items, value):\n    return value in items\n"
+      }
+    ],
+    "checks": [
+      "member([1,2],2) is True",
+      "member([],2) is False"
+    ]
+  },
+  {
+    "id": "invoice",
+    "category": "multifile",
+    "issue": "Multiply units by rate and subtract credit from charge.",
+    "files": [
+      {
+        "path": "units.py",
+        "buggy": "def units(n,r):\n    return n+r\n",
+        "reference": "def units(n,r):\n    return n*r\n"
+      },
+      {
+        "path": "credit.py",
+        "buggy": "def credit(amount,c):\n    return amount+c\n",
+        "reference": "def credit(amount,c):\n    return amount-c\n"
+      }
+    ],
+    "checks": [
+      "credit(units(3,4),2)==10",
+      "units(0,4)==0",
+      "credit(8,2)==6"
+    ]
+  },
+  {
+    "id": "shipping",
+    "category": "multifile",
+    "issue": "Calculate weight times rate and add surcharge.",
+    "files": [
+      {
+        "path": "weight.py",
+        "buggy": "def weight(w,r):\n    return w+r\n",
+        "reference": "def weight(w,r):\n    return w*r\n"
+      },
+      {
+        "path": "surcharge.py",
+        "buggy": "def surcharge(a,s):\n    return a-s\n",
+        "reference": "def surcharge(a,s):\n    return a+s\n"
+      }
+    ],
+    "checks": [
+      "surcharge(weight(3,5),2)==17",
+      "weight(0,5)==0",
+      "surcharge(4,2)==6"
+    ]
+  },
+  {
+    "id": "eligibility",
+    "category": "multifile",
+    "issue": "Accept scores at least minimum and ages at most maximum.",
+    "files": [
+      {
+        "path": "score.py",
+        "buggy": "def score(s,m):\n    return s>m\n",
+        "reference": "def score(s,m):\n    return s>=m\n"
+      },
+      {
+        "path": "age.py",
+        "buggy": "def age(a,m):\n    return a<m\n",
+        "reference": "def age(a,m):\n    return a<=m\n"
+      }
+    ],
+    "checks": [
+      "score(5,5) and age(9,9)",
+      "not score(4,5)",
+      "not age(10,9)"
+    ]
+  },
+  {
+    "id": "settlement",
+    "category": "multifile",
+    "issue": "Calculate gross as base plus bonus and net as gross minus tax.",
+    "files": [
+      {
+        "path": "gross.py",
+        "buggy": "def gross(b,x):\n    return b-x\n",
+        "reference": "def gross(b,x):\n    return b+x\n"
+      },
+      {
+        "path": "net.py",
+        "buggy": "def net(g,t):\n    return g+t\n",
+        "reference": "def net(g,t):\n    return g-t\n"
+      }
+    ],
+    "checks": [
+      "net(gross(10,3),2)==11",
+      "gross(4,2)==6",
+      "net(5,2)==3"
+    ]
+  }
+]
